@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>رسالة من مجهول</title>
+<style>
+:root{
+  --accent:#4aa3ff;
+  --accent2:#1e6fd9;
+  --bg:#070b14;
+  --card:rgba(13,20,38,.82);
+  --border:rgba(74,163,255,.35);
+  --text:#eaf2ff;
+  --muted:#9db4d6;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--text);
+  background-color:var(--bg);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.overlay{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(4,8,18,.55) 0%,rgba(4,8,18,.9) 100%);z-index:0;pointer-events:none}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.stars span{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe6ff;opacity:.6;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.15)}}
+
+.wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px 60px}
+
+.header{text-align:center;margin-bottom:26px;animation:fadeDown .8s ease both}
+.logo-badge{display:inline-block;padding:8px 22px;border:1px solid var(--border);border-radius:999px;background:rgba(30,111,217,.18);color:var(--accent);font-size:.85rem;letter-spacing:1px;margin-bottom:14px;backdrop-filter:blur(6px)}
+h1.title{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800;text-shadow:0 0 30px rgba(74,163,255,.55);margin-bottom:10px}
+p.desc{color:var(--muted);font-size:clamp(.95rem,3.6vw,1.1rem);max-width:520px;line-height:1.9;margin:0 auto}
+p.host{color:var(--accent);margin-top:12px;font-size:.95rem}
+p.host b{color:#fff}
+
+.card{
+  width:100%;max-width:520px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:26px 22px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 0 40px rgba(74,163,255,.05);
+  animation:fadeUp .9s .15s ease both;
+}
+.field{margin-bottom:16px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:7px}
+input[type=text],input[type=password],input[type=number],textarea{
+  width:100%;padding:13px 14px;border-radius:13px;
+  border:1px solid rgba(157,180,214,.28);
+  background:rgba(7,12,24,.75);color:var(--text);
+  font-family:inherit;font-size:1rem;outline:none;transition:.25s;
+}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(74,163,255,.18)}
+textarea{min-height:130px;resize:vertical;line-height:1.8}
+.counter{text-align:left;font-size:.72rem;color:var(--muted);margin-top:5px}
+
+.btn{
+  width:100%;padding:15px;border:none;border-radius:14px;cursor:pointer;
+  font-family:inherit;font-size:1.08rem;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 24px rgba(30,111,217,.45);
+  transition:.25s;display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+.fly{position:fixed;z-index:50;font-size:2rem;pointer-events:none;transition:transform 1.1s cubic-bezier(.4,0,.6,1),opacity 1.1s}
+
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:rgba(20,40,75,.95);border:1px solid var(--border);color:#fff;
+  padding:13px 26px;border-radius:999px;font-size:.95rem;z-index:60;
+  opacity:0;transition:.45s;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.footer{position:relative;z-index:2;text-align:center;color:var(--muted);font-size:.8rem;padding:18px}
+
+.secret-img{
+  position:fixed;top:14px;right:14px;z-index:70;width:22px;height:22px;border-radius:50%;
+  background:rgba(74,163,255,.12);border:1px solid rgba(74,163,255,.15);opacity:.35;cursor:pointer;
+  transition:.25s;
+}
+.secret-img:hover{opacity:.9;border-color:var(--border);box-shadow:0 0 14px rgba(74,163,255,.35)}
+
+.panel-mask{position:fixed;inset:0;background:rgba(3,6,12,.8);z-index:80;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px)}
+.panel-mask.open{display:flex}
+.panel{
+  width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
+  background:#0c1322;border:1px solid var(--border);border-radius:20px;padding:22px;
+  animation:fadeUp .35s ease both;
+}
+.panel h2{font-size:1.25rem;margin-bottom:6px;color:var(--accent)}
+.panel .hint{font-size:.78rem;color:var(--muted);margin-bottom:16px;line-height:1.8}
+.panel .field input,.panel .field textarea{background:rgba(4,8,16,.8);font-size:.92rem}
+.row2{display:flex;gap:10px}
+.row2 .field{flex:1}
+.pbtn{padding:11px 20px;border:none;border-radius:11px;cursor:pointer;font-family:inherit;font-weight:700;font-size:.92rem;transition:.2s}
+.pbtn.main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;flex:1}
+.pbtn.ghost{background:transparent;border:1px solid rgba(157,180,214,.3);color:var(--muted)}
+.pbtn.danger{background:rgba(220,60,60,.15);border:1px solid rgba(220,60,60,.4);color:#ff8a8a}
+.msg-item{background:rgba(7,12,24,.7);border:1px solid rgba(157,180,214,.15);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:.88rem}
+.msg-item .who{color:var(--accent);font-weight:700;margin-bottom:5px;font-size:.8rem}
+.msg-item .body{color:#d5e4f7;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.msg-item .time{color:var(--muted);font-size:.7rem;margin-top:6px}
+.msg-item .del{float:left;background:none;border:none;color:#ff8a8a;cursor:pointer;font-size:.95rem}
+.empty{color:var(--muted);text-align:center;padding:18px;font-size:.85rem}
+.divider{height:1px;background:rgba(157,180,214,.15);margin:18px 0}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(157,180,214,.2);background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:.85rem}
+.tab.active{background:rgba(74,163,255,.15);border-color:var(--accent);color:var(--accent)}
+.tg-status{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.75rem;margin-bottom:14px}
+.tg-status.ok{background:rgba(60,200,120,.15);border:1px solid rgba(60,200,120,.4);color:#7fe6ae}
+.tg-status.off{background:rgba(220,60,60,.12);border:1px solid rgba(220,60,60,.35);color:#ff9a9a}
+
+.auth-box{background:#0c1322;border:1px solid var(--border);border-radius:20px;padding:28px 24px;width:100%;max-width:360px;text-align:center;animation:fadeUp .3s ease both}
+.auth-box h3{margin-bottom:16px;color:var(--accent)}
+.shake{animation:shake .4s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(max-width:420px){.card{padding:20px 15px}}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="overlay"></div>
+
+<div class="wrap">
+  <div class="header">
+    <div class="logo-badge" id="badgeText">من صفحة فرح</div>
+    <h1 class="title" id="mainTitle">رسالة من مجهول</h1>
+    <p class="desc" id="mainDesc">هنا تقدر تقول اللي في قلبك بكل صراحة… من غير ما حد يعرف مين أنت. اكتب رسالتك وسيصل صوتك.</p>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label for="senderName">اسمك أو نيك نيمك (سيبه فاضي لو عايز تبقى مجهول)</label>
+      <input type="text" id="senderName" maxlength="30" placeholder="مجهول">
+    </div>
+    <div class="field">
+      <label for="msgText">رسالتك</label>
+      <textarea id="msgText" maxlength="500" placeholder="اكتب اللي عايز تقوله هنا…"></textarea>
+      <div class="counter"><span id="charCount">0</span>/500</div>
+    </div>
+    <button class="btn" id="sendBtn">✈️ إرسال الرسالة</button>
+  </div>
+</div>
+
+<div class="footer" id="footerText">© فرح</div>
+
+<div class="secret-img" id="secretImg" title=""></div>
+
+<div class="panel-mask" id="authMask">
+  <div class="auth-box" id="authBox">
+    <h3>🔐 لوحة التحكم</h3>
+    <div class="field"><input type="password" id="passInput" placeholder="اكتب كلمة السر" style="text-align:center"></div>
+    <button class="pbtn main" style="width:100%" id="passOk">دخول</button>
+    <button class="pbtn ghost" style="width:100%;margin-top:8px" id="passCancel">إلغاء</button>
+  </div>
+</div>
+
+<div class="panel-mask" id="panelMask">
+  <div class="panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="content">📝 محتوى الصفحة</button>
+      <button class="tab" data-tab="telegram">✈️ ربط تليجرام</button>
+      <button class="tab" data-tab="messages">📩 الرسائل <span id="msgBadge"></span></button>
+    </div>
+
+    <div id="tab-content">
+      <h2>تعديل محتوى الصفحة</h2>
+      <p class="hint">أي تعديل هنا هيظهر فورًا لكل اللي يفتحوا الصفحة على نفس الجهاز.</p>
+      <div class="field"><label>العنوان الرئيسي</label><input type="text" id="setTitle"></div>
+      <div class="field"><label>الفقرة / الوصف</label><textarea id="setDesc" style="min-height:80px"></textarea></div>
+      <div class="field"><label>سطر الرعاية (البانر اللي فوق)</label><input type="text" id="setBadge"></div>
+      <div class="field"><label>سطر حقوق النشر (الفوتر)</label><input type="text" id="setFooter"></div>
+      <div class="field"><label>رابط صورة الخلفية (لينك الصورة)</label><input type="text" id="setBg" placeholder="https://example.com/bg.jpg" dir="ltr" style="text-align:left"></div>
+      <div class="field"><label>كلمة السر الجديدة (سيبها فاضية لو مش عايز تغيّرها)</label><input type="text" id="setPass"></div>
+      <div style="display:flex;gap:10px">
+        <button class="pbtn main" id="saveBtn">💾 حفظ التعديلات</button>
+        <button class="pbtn ghost" id="closePanel">إغلاق</button>
+      </div>
+      <div class="divider"></div>
+      <button class="pbtn danger" style="width:100%" id="resetBtn">↩️ رجوع للإعدادات الافتراضية</button>
+    </div>
+
+    <div id="tab-telegram" style="display:none">
+      <h2>ربط الرسائل بتلجرام</h2>
+      <span class="tg-status off" id="tgStatus">غير متصل</span>
+      <p class="hint">
+        1️⃣ اعمل بوت جديد من <b dir="ltr">@BotFather</b> وخد التوكن.<br>
+        2️⃣ ضيف البوت في الجروب (اعمله أدمن).<br>
+        3️⃣ لمعرفة الآيدي: ابعت رسالة في الجروب ثم افتح اللينك ده في المتصفح وشوف الرقم اللي بعد <b dir="ltr">"chat":{"id":</b><br>
+        <b dir="ltr" style="display:block;text-align:left;font-size:.72rem;color:var(--accent)">https://api.telegram.org/bot&lt;التوكن&gt;/getUpdates</b>
+        4️⃣ حط البيانات هنا ودوس حفظ — الرسايل هتروح الجروب مباشرة.
+      </p>
+      <div class="field"><label>توكن البوت (Token)</label><input type="text" id="setToken" dir="ltr" style="text-align:left" placeholder="1234567890:AAxxxxxxxxxxxxxx"></div>
+      <div class="field"><label>الآيدي (Chat ID) — الجروب بيبدأ بـ -100</label><input type="text" id="setChatId" dir="ltr" style="text-align:left" placeholder="-100123456789"></div>
+      <div style="display:flex;gap:10px">
+        <button class="pbtn main" id="saveTgBtn">💾 حفظ ربط تليجرام</button>
+        <button class="pbtn ghost" id="testTgBtn">🧪 تجربة إرسال</button>
+      </div>
+      <p class="hint" style="margin-top:12px">ℹ️ التوكن والآيدي ثابتين جوه الكود — مش محتاج تغيرهم.</p>
+    </div>
+
+    <div id="tab-messages" style="display:none">
+      <h2>الرسائل الواردة (نسخة محلية)</h2>
+      <p class="hint">نسخة احتياطية على جهازك — الرسالة الأساسية بتروح تليجرام لو الربط شغال.</p>
+      <div id="msgList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ================= Firebase ================= */
+var firebaseConfig = {
+  apiKey: "AIzaSyAlI1YKX0alSsCBkA8UmICUWxoBjTfJSkQ",
+  authDomain: "farah-edf82.firebaseapp.com",
+  databaseURL: "https://farah-edf82-default-rtdb.firebaseio.com",
+  projectId: "farah-edf82",
+  storageBucket: "farah-edf82.firebasestorage.app",
+  messagingSenderId: "209876053905",
+  appId: "1:209876053905:web:8c8e791230d54c7de4b430",
+  measurementId: "G-R76N9LQTWP"
+};
+firebase.initializeApp(firebaseConfig);
+var db = firebase.database();
+var settingsRef = db.ref("settings");
+var messagesRef = db.ref("messages");
+
+/* ================= الإعدادات الافتراضية ================= */
+var DEFAULTS = {
+  title: "رسالة من مجهول",
+  desc: "هنا تقدر تقول اللي في قلبك بكل صراحة… من غير ما حد يعرف مين أنت. اكتب رسالتك وهتوصل لفرح.",
+  badge: "من صفحة فرح",
+  footer: "© فرح",
+  bg: "",
+  password: "farah123"
+};
+/* التوكن والآيدي ثابتين في الكود — لا يمكن تغييرهم */
+var TG_TOKEN = "9069598043:AAHNh7kpFhm_oOvusM5ZxuCxntYejBXlhA8";
+var TG_CHAT_ID = "-1005865749209";
+
+var settings = Object.assign({}, DEFAULTS);
+var messagesCache = {};
+var firebaseReady = false;
+var pendingToast = null;
+
+function applySettings(){
+  document.getElementById("mainTitle").textContent = settings.title;
+  document.getElementById("mainDesc").textContent = settings.desc;
+  document.getElementById("badgeText").textContent = settings.badge;
+  document.getElementById("footerText").textContent = settings.footer;
+  document.title = settings.title;
+  if(settings.bg){ document.body.style.backgroundImage = "url('"+settings.bg.replace(/'/g,"")+"')"; }
+  else{ document.body.style.backgroundImage = "none"; }
+  updateTgStatus();
+}
+function tgConnected(){ return TG_TOKEN.length > 10 && TG_CHAT_ID !== ""; }
+function updateTgStatus(){
+  var el = document.getElementById("tgStatus");
+  if(tgConnected()){ el.className = "tg-status ok"; el.textContent = "✅ متصل بتليجرام — الرسايل هتروح الجروب"; }
+  else{ el.className = "tg-status off"; el.textContent = "غير متصل — الرسايل بتتخزن على الجهاز بس"; }
+}
+applySettings();
+
+/* تحميل الإعدادات من Firebase لايف — أي تعديل يظهر فورًا لكل المستخدمين */
+settingsRef.on("value", function(snap){
+  var s = snap.val();
+  if(s){
+    settings = Object.assign({}, DEFAULTS, s);
+  } else {
+    settingsRef.set(DEFAULTS);
+  }
+  firebaseReady = true;
+  applySettings();
+}, function(err){
+  console.error("settings error", err);
+});
+
+/* تحميل الرسائل من Firebase لايف */
+messagesRef.on("value", function(snap){
+  messagesCache = snap.val() || {};
+  renderMessages();
+  updateBadge();
+}, function(err){
+  console.error("messages error", err);
+});
+
+/* ================= النجوم ================= */
+(function(){
+  var box = document.getElementById("stars"), h="";
+  for(var i=0;i<40;i++){
+    var x=Math.random()*100, y=Math.random()*100, d=(Math.random()*3).toFixed(1), s=(Math.random()*2+1.5).toFixed(1);
+    h+='<span style="left:'+x+'%;top:'+y+'%;animation-delay:'+d+'s;transform:scale('+s+')"></span>';
+  }
+  box.innerHTML = h;
+})();
+
+/* ================= العدّاد والإرسال ================= */
+var msgEl = document.getElementById("msgText");
+msgEl.addEventListener("input", function(){ document.getElementById("charCount").textContent = msgEl.value.length; });
+
+function toast(t){
+  var el = document.getElementById("toast");
+  el.textContent = t; el.classList.add("show");
+  setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+
+function sendTelegram(text){
+  var url = "https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage";
+  return fetch(url, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({chat_id: TG_CHAT_ID, text: text, parse_mode: "HTML"})
+  }).then(function(r){ return r.json(); }).then(function(d){ return d.ok === true; })
+    .catch(function(){ return false; });
+}
+
+document.getElementById("sendBtn").addEventListener("click", function(){
+  var text = msgEl.value.trim();
+  if(!text){ toast("✍️ اكتب رسالتك الأول"); msgEl.focus(); return; }
+  if(!firebaseReady){ toast("⚠️ جاري الاتصال بالسيرفر… حاول بعد ثانية"); return; }
+  var name = document.getElementById("senderName").value.trim() || "مجهول";
+
+  /* حفظ في Firebase لايف */
+  messagesRef.push({
+    name: name,
+    text: text,
+    time: new Date().toLocaleString("ar-EG"),
+    ts: firebase.database.ServerValue.TIMESTAMP
+  });
+
+  var btn = this; btn.disabled = true; btn.textContent = "⏳ جاري الإرسال...";
+
+  var fly = document.createElement("div");
+  fly.className = "fly"; fly.textContent = "✈️";
+  var r = btn.getBoundingClientRect();
+  fly.style.left = (r.left + r.width/2 - 16) + "px";
+  fly.style.top = (r.top - 10) + "px";
+  document.body.appendChild(fly);
+  requestAnimationFrame(function(){
+    fly.style.transform = "translate(-"+(window.innerWidth*0.6)+"px, -"+(window.innerHeight*0.7)+"px) rotate(-25deg) scale(1.6)";
+    fly.style.opacity = "0";
+  });
+  setTimeout(function(){ fly.remove(); }, 1200);
+
+  var tgText = "📩 <b>رسالة جديدة من مجهول</b>\n\n👤 الاسم: <b>" + name.replace(/</g,"&lt;") + "</b>\n📝 الرسالة:\n" + text.replace(/</g,"&lt;");
+  var done = function(ok){
+    btn.disabled = false; btn.innerHTML = "✈️ إرسال الرسالة";
+    msgEl.value = ""; document.getElementById("charCount").textContent = "0";
+    document.getElementById("senderName").value = "";
+    if(tgConnected() && !ok){ toast("⚠️ اتبعتت للموقع بس — تليجرام مش راضي يتصل"); }
+    else{ toast("📨 تم إرسال رسالتك يا "+name); }
+  };
+  if(tgConnected()){
+    sendTelegram(tgText).then(done);
+  } else {
+    setTimeout(function(){ done(true); }, 700);
+  }
+});
+
+/* ================= لوحة التحكم ================= */
+var authMask = document.getElementById("authMask"),
+    panelMask = document.getElementById("panelMask"),
+    passInput = document.getElementById("passInput");
+
+/* فتح لوحة التحكم: الضغط على الصورة 3 مرات متتالية */
+var tapCount = 0, lastTap = 0;
+document.getElementById("secretImg").addEventListener("click", function(){
+  var now = Date.now();
+  if(now - lastTap > 2000){ tapCount = 0; }
+  lastTap = now;
+  tapCount++;
+  if(tapCount >= 3){
+    tapCount = 0;
+    authMask.classList.add("open"); passInput.value = "";
+    setTimeout(function(){ passInput.focus(); }, 100);
+  }
+});
+document.getElementById("passCancel").addEventListener("click", function(){ authMask.classList.remove("open"); });
+authMask.addEventListener("click", function(e){ if(e.target === authMask) authMask.classList.remove("open"); });
+
+function tryPass(){
+  if(passInput.value === settings.password){
+    authMask.classList.remove("open");
+    openPanel();
+  } else {
+    var box = document.getElementById("authBox");
+    box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+    toast("❌ كلمة السر غلط");
+  }
+}
+document.getElementById("passOk").addEventListener("click", tryPass);
+passInput.addEventListener("keydown", function(e){ if(e.key === "Enter") tryPass(); });
+
+function openPanel(){
+  document.getElementById("setTitle").value = settings.title;
+  document.getElementById("setDesc").value = settings.desc;
+  document.getElementById("setBadge").value = settings.badge;
+  document.getElementById("setFooter").value = settings.footer;
+  document.getElementById("setBg").value = settings.bg;
+  document.getElementById("setPass").value = "";
+  document.getElementById("setToken").value = TG_TOKEN;
+  document.getElementById("setChatId").value = TG_CHAT_ID;
+  renderMessages(); updateBadge();
+  panelMask.classList.add("open");
+}
+document.getElementById("closePanel").addEventListener("click", function(){ panelMask.classList.remove("open"); });
+panelMask.addEventListener("click", function(e){ if(e.target === panelMask) panelMask.classList.remove("open"); });
+
+document.getElementById("saveBtn").addEventListener("click", function(){
+  var np = document.getElementById("setPass").value.trim();
+  var newSettings = {
+    title:   document.getElementById("setTitle").value.trim() || DEFAULTS.title,
+    desc:    document.getElementById("setDesc").value.trim() || DEFAULTS.desc,
+    badge:   document.getElementById("setBadge").value.trim() || DEFAULTS.badge,
+    footer:  document.getElementById("setFooter").value.trim() || DEFAULTS.footer,
+    bg:      document.getElementById("setBg").value.trim(),
+    password: np || settings.password
+  };
+  settingsRef.set(newSettings, function(err){
+    if(err){ toast("❌ حصل خطأ في الحفظ"); }
+    else{ toast("💾 تم الحفظ — بقى لايف لكل المستخدمين"); }
+  });
+});
+
+document.getElementById("saveTgBtn").addEventListener("click", function(){
+  toast("✅ ربط تليجرام شغال — التوكن والآيدي ثابتين في الكود");
+});
+
+document.getElementById("testTgBtn").addEventListener("click", function(){
+  if(!tgConnected()){ toast("⚠️ الربط مش مفعّل"); return; }
+  var btn = this; btn.disabled = true;
+  sendTelegram("🧪 <b>رسالة تجريبية</b>\nالربط شغال ✅ — صفحة فرح").then(function(ok){
+    btn.disabled = false;
+    toast(ok ? "✅ وصلت الرسالة التجريبية للجروب" : "❌ مفيش استجابة — اتأكد من البوت");
+  });
+});
+
+document.getElementById("resetBtn").addEventListener("click", function(){
+  if(confirm("متأكد إنك عايز ترجّع كل حاجة للوضع الافتراضي؟ (هيمسح تعديلات المحتوى)")){
+    settingsRef.set(DEFAULTS, function(){
+      toast("↩️ رجّعنا الافتراضي");
+    });
+  }
+});
+
+/* تبويبات */
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){
+    document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("active"); });
+    t.classList.add("active");
+    ["content","telegram","messages"].forEach(function(k){
+      document.getElementById("tab-"+k).style.display = (t.dataset.tab === k) ? "block" : "none";
+    });
+  });
+});
+
+/* الرسائل من Firebase لايف */
+function updateBadge(){
+  var n = Object.keys(messagesCache).length;
+  document.getElementById("msgBadge").textContent = n ? "(" + n + ")" : "";
+}
+function renderMessages(){
+  var list = document.getElementById("msgList");
+  var keys = Object.keys(messagesCache);
+  if(!keys.length){ list.innerHTML = '<div class="empty">لا توجد رسائل بعد 📭</div>'; return; }
+  /* ترتيب حسب الأحدث */
+  keys.sort(function(a,b){
+    var ta = messagesCache[a].ts || 0, tb = messagesCache[b].ts || 0;
+    return tb - ta;
+  });
+  var h = "";
+  keys.forEach(function(k){
+    var m = messagesCache[k];
+    h += '<div class="msg-item"><button class="del" data-k="'+k+'" title="حذف">🗑️</button>'
+       + '<div class="who">👤 ' + escapeHtml(m.name || "مجهول") + '</div>'
+       + '<div class="body">' + escapeHtml(m.text || "") + '</div>'
+       + '<div class="time">🕒 ' + escapeHtml(m.time || "") + '</div></div>';
+  });
+  list.innerHTML = h;
+  list.querySelectorAll(".del").forEach(function(b){
+    b.addEventListener("click", function(){
+      messagesRef.child(b.dataset.k).remove();
+      toast("🗑️ اتمسحت الرسالة");
+    });
+  });
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+</script></script>
+</body>
+</html>
